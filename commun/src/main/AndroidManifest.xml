@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Only apps signed with the same key can send the theme. -->
+    <permission android:name="app.saki.permission.THEME" android:protectionLevel="signature" />
+    <uses-permission android:name="app.saki.permission.THEME" />
+    <queries>
+        <package android:name="app.saki.launcher" />
+        <package android:name="app.saki.phone" />
+    </queries>
+    <application>
+        <receiver
+            android:name="app.sakixi.ThemeReceiver"
+            android:exported="true"
+            android:permission="app.saki.permission.THEME">
+            <intent-filter>
+                <action android:name="app.saki.THEME" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
