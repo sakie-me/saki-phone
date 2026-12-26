@@ -9,7 +9,7 @@ No code was copied from other projects. The links below are the documentation an
 ## Not tested in real conditions
 
 **Unknown caller filter**
-Checked on an emulator only. Calls from numbers that aren't in your contacts (and that you haven't called in the last 30 days) are declined and sent to voicemail, with a FILTERED line in Recents and a silent notification. Off until you turn it on.
+Checked on an emulator, and seen working on a real call. Calls from numbers that aren't in your contacts (and that you haven't called in the last 30 days) are declined and sent to voicemail, with a FILTERED line in Recents and a silent notification. Off until you turn it on.
 Built on Android's call screening: [CallScreeningService](https://developer.android.com/reference/android/telecom/CallScreeningService).
 
 **Decline telemarketing**
@@ -23,8 +23,10 @@ Not yet confirmed on a real call. The message is sent by Android itself, not by 
 **Two calls at once**
 Switching and merging between two real calls, and answering a second call during a call, have not been tried yet. Merging only appears when the carrier allows it. Source: [Call.mergeConference](https://developer.android.com/reference/android/telecom/Call#mergeConference()), [Call.swapConference](https://developer.android.com/reference/android/telecom/Call#swapConference()).
 
-**Dual SIM**
-Checked on an emulator with two lines: a simulated SIM and a test app that acts as a second one. Filters for each line, line for calls, ask each time, call back on the same line and emergency numbers were tried there with simulated calls. **Not yet confirmed with real calls on two physical SIMs.**
+**Two lines (two SIM cards, or a SIM and an eSIM)**
+In use on a Pixel 8 with a SIM and an eSIM. Real calls went out on both lines, and a real unknown caller was declined on the line that has the filter. Names and colors come from Android's settings on that phone.
+
+Checked on an emulator only: ask each time, call back on the same line, the telemarketing filter for each line, and emergency numbers.
 - Android doesn't tell the filter which line is ringing, so Saki Phone looks for the SIM that rings at that moment. If it can't tell and the filter is off for one of the lines, the call rings: better one call too many than one missed.
 - When Android itself asks which line to use, Saki Phone shows each line with its name. Source: [Call.AVAILABLE_PHONE_ACCOUNTS](https://developer.android.com/reference/android/telecom/Call#AVAILABLE_PHONE_ACCOUNTS).
 - The voicemail number of the second line, and three lines or more: not tested.
